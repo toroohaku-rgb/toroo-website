@@ -118,6 +118,10 @@ footer{margin-top:70px;padding:54px 0;background:#102c38;border-top:1px solid rg
 #letters .letter-check{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.6;letter-spacing:0;text-transform:none;cursor:pointer;color:var(--text)}
 #letters .letter-check input{width:17px;height:17px;flex:0 0 17px;padding:0;accent-color:var(--gold);margin:3px 0 0}
 #letters input:focus-visible,#letters textarea:focus-visible,#letters select:focus-visible,#letters button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+#letters .letter-details{font-size:13px;line-height:1.6;color:var(--muted);margin-top:-7px}
+#letters .letter-details summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px;width:fit-content}
+#letters .letter-details p{font-size:13px;margin:7px 0 0}
 </style>
 </head>
 <body>
@@ -234,7 +238,7 @@ footer{margin-top:70px;padding:54px 0;background:#102c38;border-top:1px solid rg
         <h2>Сэтгэлд хүрэх үг</h2>
         <p>Заримдаа хүн зөвлөгөө биш, зүгээр л сонсож байгаа нэгнийг хүсдэг. Хэрвээ сэтгэл чинь хүнд байвал энд бичээд үлдээгээрэй.</p>
         <p>Би чамд шүүмжлэл биш, тайвшрал шиг үг илгээхийг хичээнэ. Зарим өдөр бүхнийг шийдэх албагүй. Давж гарах нь өөрөө хангалттай байдаг.</p>
-        <div class="note">Энэ хэсэг нь эмчилгээ, оношлогоо болон яаралтай тусламжийн үйлчилгээ биш. Хариу шууд ирэх баталгаа байхгүй. Хэрэв чи эсвэл өөр хүн шууд аюулд байгаа бол орон нутгийн яаралтай тусламж эсвэл итгэдэг хүнтэйгээ холбогдоорой.</div>
+        <div class="note">Энэ бол сэтгэлээ хуваалцах орон зай. Яаралтай тусламжийн үйлчилгээ биш. Хэрэв аюулд байгаа бол яаралтай тусламж эсвэл итгэдэг хүндээ хандаарай.</div>
       </div>
       <div class="box">
         <form name="hope-letters" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you">
@@ -245,9 +249,13 @@ footer{margin-top:70px;padding:54px 0;background:#102c38;border-top:1px solid rg
           <div><label for="email">Email</label><input id="email" name="email" type="email" placeholder="Хариу авах email" maxlength="254" autocomplete="email" required></div>
           <div><label for="mood">Ямар үг хэрэгтэй байна?</label><select id="mood" name="mood"><option>Урам өгөх үг</option><option>Тайвшруулах үг</option><option>Өөрийгөө ойлгох үг</option><option>Зүгээр л сонсуулах зүйл байна</option></select></div>
           <div><label for="message">Сэтгэл доторх зүйл</label><textarea id="message" name="message" placeholder="Энд чамд хүнд байгаа зүйлээ бичээрэй..." required maxlength="5000" aria-describedby="letter-privacy"></textarea></div>
-          <p id="letter-privacy" class="letter-privacy">Захиа болон и-мэйл хаягийг Netlify Forms-д хадгалж, сайтын эзэмшигч хариу өгөх зорилгоор уншина. Захиаг олон нийтэд нийтлэхгүй. Регистр, нууц үг, бусдын хувийн мэдээлэл зэрэг шаардлагагүй мэдээлэл бичихгүй байгаарай.</p>
-          <label class="letter-check"><input name="consent" type="checkbox" value="yes" required><span>Дээрх нөхцөлийг ойлгож, захиагаа илгээхийг зөвшөөрч байна.</span></label>
-          <label class="letter-check"><input name="ai_consent" type="checkbox" value="yes"><span>Миний таних мэдээллийг хасаж, AI-аар хариуны ноорог бэлтгэхийг зөвшөөрч байна. Эцсийн хариуг хүн хянаж илгээнэ. (Заавал биш)</span></label>
+          <p id="letter-privacy" class="letter-privacy">Чиний захиа нийтэд харагдахгүй.</p>
+          <details class="letter-details">
+            <summary>Нууцлал</summary>
+            <p>Захиа, и-мэйл хаягийг Netlify-д хадгалж, сайтын эзэмшигч хариулах зорилгоор уншина. Шаардлагагүй хувийн мэдээлэл бүү оруулаарай.</p>
+          </details>
+          <label class="letter-check"><input name="consent" type="checkbox" value="yes" required><span>Захиагаа хадгалж, хариулахыг зөвшөөрнө.</span></label>
+          <input type="hidden" name="ai_consent" value="no">
           <button type="submit">Захиа илгээх</button>
         </form>
       </div>
