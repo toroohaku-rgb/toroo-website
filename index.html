@@ -122,6 +122,17 @@ footer{margin-top:70px;padding:54px 0;background:#102c38;border-top:1px solid rg
 #letters .letter-details{font-size:13px;line-height:1.6;color:var(--muted);margin-top:-7px}
 #letters .letter-details summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px;width:fit-content}
 #letters .letter-details p{font-size:13px;margin:7px 0 0}
+
+.moment-comments{border-top:1px solid var(--line);padding-top:16px;margin-top:14px}
+.comment-box summary{font-size:15px;font-weight:700;color:var(--gold2);cursor:pointer;width:fit-content;line-height:1.6}
+.comment-box form{margin-top:14px;gap:9px}
+.comment-box textarea{min-height:90px}
+.comment-box input,.comment-box textarea{border-radius:14px;padding:12px}
+.comment-box button{min-height:46px;border-radius:14px}
+.memory .comment-hint{font-size:12px;line-height:1.5;margin:2px 0 4px;color:var(--muted)}
+.published-comments{margin-bottom:14px}
+.published-comments p{font-size:14px;line-height:1.5}
+.comment-box input:focus-visible,.comment-box textarea:focus-visible,.comment-box button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -172,6 +183,23 @@ footer{margin-top:70px;padding:54px 0;background:#102c38;border-top:1px solid rg
 <p>Заримдаа хайр гэдэг дэргэд байхдаа биш,<br>дурсагдаж байхдаа илүү тод мэдрэгддэг юм шиг.</p>
 <p>Энэ зураг өнөөдрөөс хоёр жилийн өмнөх,<br>охин минь гурван нас хүрэх үеийн дурсамж.</p>
 <p>Цаг хугацаа өнгөрөх тусам хүмүүс өөрчлөгдөж магадгүй.<br>Харин тэр өдрийн мэдрэмжийг би мартахыг хүсдэггүй.</p>
+          <div class="moment-comments" id="comments-01">
+            <div class="published-comments" data-moment="01" hidden></div>
+            <details class="comment-box">
+              <summary>Сэтгэгдэл үлдээх</summary>
+              <form name="moment-comment-01" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/comment-thank-you">
+                <input type="hidden" name="form-name" value="moment-comment-01">
+                <input type="hidden" name="moment" value="Хоосон сандал">
+                <p class="hidden" aria-hidden="true"><label>Do not fill this out <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+                <label for="comment-name-01">Нэр / хоч</label>
+                <input id="comment-name-01" name="name" maxlength="60" placeholder="Заавал биш" autocomplete="nickname">
+                <label for="comment-text-01">Сэтгэгдэл</label>
+                <textarea id="comment-text-01" name="comment" maxlength="1000" required placeholder="Сэтгэгдлээ бичээрэй..."></textarea>
+                <p class="comment-hint">Хянаж зөвшөөрсөн сэтгэгдэл нийтэд харагдана.</p>
+                <button type="submit">Илгээх</button>
+              </form>
+            </details>
+          </div>
         </div>
       </article>
     
@@ -189,6 +217,23 @@ footer{margin-top:70px;padding:54px 0;background:#102c38;border-top:1px solid rg
 <p>Амьдралын хамгийн үнэтэй зүйлс<br>ихэвчлэн дуу чимээгүй ирдэг юм байна.</p>
 <p>Аав хүн хайраа төдийлөн илэрхийлж чаддаггүй байж болох ч,<br>ийм жижигхэн агшнууд дотор<br>хэлж амжаагүй бүх үгс минь байдаг.</p>
 <p>— Аав нь</p>
+          <div class="moment-comments" id="comments-02">
+            <div class="published-comments" data-moment="02" hidden></div>
+            <details class="comment-box">
+              <summary>Сэтгэгдэл үлдээх</summary>
+              <form name="moment-comment-02" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/comment-thank-you">
+                <input type="hidden" name="form-name" value="moment-comment-02">
+                <input type="hidden" name="moment" value="Аавын хадгалж үлдээсэн мөч">
+                <p class="hidden" aria-hidden="true"><label>Do not fill this out <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+                <label for="comment-name-02">Нэр / хоч</label>
+                <input id="comment-name-02" name="name" maxlength="60" placeholder="Заавал биш" autocomplete="nickname">
+                <label for="comment-text-02">Сэтгэгдэл</label>
+                <textarea id="comment-text-02" name="comment" maxlength="1000" required placeholder="Сэтгэгдлээ бичээрэй..."></textarea>
+                <p class="comment-hint">Хянаж зөвшөөрсөн сэтгэгдэл нийтэд харагдана.</p>
+                <button type="submit">Илгээх</button>
+              </form>
+            </details>
+          </div>
         </div>
       </article>
     
@@ -206,6 +251,23 @@ footer{margin-top:70px;padding:54px 0;background:#102c38;border-top:1px solid rg
 <p>Өдөр бүр өөрийн мэдэлгүй надад түшиг тулгуур болж,<br>илүү сайн хүн байх шалтгаан өгч байсан юм байна.</p>
 <p>Амьдрал заримдаа хэцүү байсан ч,<br>“Ааваа” гэж дуудсан нэгхэн мөч бүх ядаргааг арилгадаг байлаа.</p>
 <p>Энэ цэцгийн үнэрийг би мартчихаж магадгүй.<br>Харин тэр өдөр чиний нүдэнд байсан гэрлийг хэзээ ч мартахгүй.</p>
+          <div class="moment-comments" id="comments-03">
+            <div class="published-comments" data-moment="03" hidden></div>
+            <details class="comment-box">
+              <summary>Сэтгэгдэл үлдээх</summary>
+              <form name="moment-comment-03" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/comment-thank-you">
+                <input type="hidden" name="form-name" value="moment-comment-03">
+                <input type="hidden" name="moment" value="Энэ өдөр">
+                <p class="hidden" aria-hidden="true"><label>Do not fill this out <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+                <label for="comment-name-03">Нэр / хоч</label>
+                <input id="comment-name-03" name="name" maxlength="60" placeholder="Заавал биш" autocomplete="nickname">
+                <label for="comment-text-03">Сэтгэгдэл</label>
+                <textarea id="comment-text-03" name="comment" maxlength="1000" required placeholder="Сэтгэгдлээ бичээрэй..."></textarea>
+                <p class="comment-hint">Хянаж зөвшөөрсөн сэтгэгдэл нийтэд харагдана.</p>
+                <button type="submit">Илгээх</button>
+              </form>
+            </details>
+          </div>
         </div>
       </article>
     
@@ -224,6 +286,23 @@ footer{margin-top:70px;padding:54px 0;background:#102c38;border-top:1px solid rg
 <p>Харин чин сэтгэлээсээ хайрласан,<br>хамтдаа өссөн,<br>алдаа оноотой ч бие биенээ түшиж ирсэн амьдралыг бүтээжээ.</p>
 <p>Хэзээ нэгэн өдөр чи энэ бүхнийг уншаад,<br>аав нь чамайг ямар их хайрлаж байсныг мэдээсэй гэж хүснэ.</p>
 <p>Зарим түүхийг цаг хугацаа бүдгэрүүлдэг.<br>Харин заримыг нь хайр мөнхөлдөг.</p>
+          <div class="moment-comments" id="comments-04">
+            <div class="published-comments" data-moment="04" hidden></div>
+            <details class="comment-box">
+              <summary>Сэтгэгдэл үлдээх</summary>
+              <form name="moment-comment-04" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/comment-thank-you">
+                <input type="hidden" name="form-name" value="moment-comment-04">
+                <input type="hidden" name="moment" value="HOPE">
+                <p class="hidden" aria-hidden="true"><label>Do not fill this out <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+                <label for="comment-name-04">Нэр / хоч</label>
+                <input id="comment-name-04" name="name" maxlength="60" placeholder="Заавал биш" autocomplete="nickname">
+                <label for="comment-text-04">Сэтгэгдэл</label>
+                <textarea id="comment-text-04" name="comment" maxlength="1000" required placeholder="Сэтгэгдлээ бичээрэй..."></textarea>
+                <p class="comment-hint">Хянаж зөвшөөрсөн сэтгэгдэл нийтэд харагдана.</p>
+                <button type="submit">Илгээх</button>
+              </form>
+            </details>
+          </div>
         </div>
       </article>
     
