@@ -113,6 +113,11 @@ footer{margin-top:70px;padding:54px 0;background:#102c38;border-top:1px solid rg
   .footer-brand{font-size:38px}
   .footer-text p{font-size:18px}
 }
+
+#letters .letter-privacy{font-size:13px;line-height:1.65;margin:0;color:var(--muted)}
+#letters .letter-check{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.6;letter-spacing:0;text-transform:none;cursor:pointer;color:var(--text)}
+#letters .letter-check input{width:17px;height:17px;flex:0 0 17px;padding:0;accent-color:var(--gold);margin:3px 0 0}
+#letters input:focus-visible,#letters textarea:focus-visible,#letters select:focus-visible,#letters button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -229,17 +234,21 @@ footer{margin-top:70px;padding:54px 0;background:#102c38;border-top:1px solid rg
         <h2>Сэтгэлд хүрэх үг</h2>
         <p>Заримдаа хүн зөвлөгөө биш, зүгээр л сонсож байгаа нэгнийг хүсдэг. Хэрвээ сэтгэл чинь хүнд байвал энд бичээд үлдээгээрэй.</p>
         <p>Би чамд шүүмжлэл биш, тайвшрал шиг үг илгээхийг хичээнэ. Зарим өдөр бүхнийг шийдэх албагүй. Давж гарах нь өөрөө хангалттай байдаг.</p>
-        <div class="note">Энэ хэсэг нь эмчилгээ, оношлогоо биш. Харин сэтгэлээ цэгцлэх, ганцаараа биш гэдгээ мэдрэх жижиг орон зай юм.</div>
+        <div class="note">Энэ хэсэг нь эмчилгээ, оношлогоо болон яаралтай тусламжийн үйлчилгээ биш. Хариу шууд ирэх баталгаа байхгүй. Хэрэв чи эсвэл өөр хүн шууд аюулд байгаа бол орон нутгийн яаралтай тусламж эсвэл итгэдэг хүнтэйгээ холбогдоорой.</div>
       </div>
       <div class="box">
-        <form name="hope-letters" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you.html">
+        <form name="hope-letters" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you">
           <input type="hidden" name="form-name" value="hope-letters">
-          <p class="hidden"><label>Do not fill this out: <input name="bot-field"></label></p>
-          <div><label for="name">Нэр</label><input id="name" name="name" type="text" placeholder="Нэрээ бичнэ үү" required></div>
-          <div><label for="email">Email</label><input id="email" name="email" type="email" placeholder="Хариу авах email" required></div>
+          <input type="hidden" name="subject" value="HOPE LETTERS — Шинэ захиа">
+          <p class="hidden" aria-hidden="true"><label>Do not fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div><label for="name">Нэр эсвэл хоч (заавал биш)</label><input id="name" name="name" type="text" placeholder="Нэрээ нууцалж болно" maxlength="100" autocomplete="nickname"></div>
+          <div><label for="email">Email</label><input id="email" name="email" type="email" placeholder="Хариу авах email" maxlength="254" autocomplete="email" required></div>
           <div><label for="mood">Ямар үг хэрэгтэй байна?</label><select id="mood" name="mood"><option>Урам өгөх үг</option><option>Тайвшруулах үг</option><option>Өөрийгөө ойлгох үг</option><option>Зүгээр л сонсуулах зүйл байна</option></select></div>
-          <div><label for="message">Сэтгэл доторх зүйл</label><textarea id="message" name="message" placeholder="Энд чамд хүнд байгаа зүйлээ бичээрэй..." required></textarea></div>
-          <button type="submit">Надад үг илгээх</button>
+          <div><label for="message">Сэтгэл доторх зүйл</label><textarea id="message" name="message" placeholder="Энд чамд хүнд байгаа зүйлээ бичээрэй..." required maxlength="5000" aria-describedby="letter-privacy"></textarea></div>
+          <p id="letter-privacy" class="letter-privacy">Захиа болон и-мэйл хаягийг Netlify Forms-д хадгалж, сайтын эзэмшигч хариу өгөх зорилгоор уншина. Захиаг олон нийтэд нийтлэхгүй. Регистр, нууц үг, бусдын хувийн мэдээлэл зэрэг шаардлагагүй мэдээлэл бичихгүй байгаарай.</p>
+          <label class="letter-check"><input name="consent" type="checkbox" value="yes" required><span>Дээрх нөхцөлийг ойлгож, захиагаа илгээхийг зөвшөөрч байна.</span></label>
+          <label class="letter-check"><input name="ai_consent" type="checkbox" value="yes"><span>Миний таних мэдээллийг хасаж, AI-аар хариуны ноорог бэлтгэхийг зөвшөөрч байна. Эцсийн хариуг хүн хянаж илгээнэ. (Заавал биш)</span></label>
+          <button type="submit">Захиа илгээх</button>
         </form>
       </div>
     </div>
