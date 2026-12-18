@@ -40,3 +40,27 @@ async function init(){
   }catch{}
 }
 init();
+
+function improveSocialLinks(){
+  const socials=document.querySelector('#contact .socials');
+  if(!socials)return;
+  const links=Array.from(socials.querySelectorAll('a')).filter(a=>['Instagram','Facebook'].includes(a.getAttribute('aria-label')));
+  if(!links.length)return;
+  for(const link of links){
+    const label=link.getAttribute('aria-label');
+    link.classList.add('hope-social-link');
+    if(!link.querySelector('span'))link.append(make('span',label));
+    if(label==='Instagram')link.href='https://www.instagram.com/trmnkh0618/';
+    link.rel='noopener noreferrer';
+  }
+  const footer=document.querySelector('footer .footer-text');
+  if(footer&&!footer.querySelector('.footer-socials,.hope-footer-socials')){
+    const group=make('div',undefined,'socials hope-footer-socials');
+    for(const link of links)group.append(link.cloneNode(true));
+    footer.insertBefore(group,footer.querySelector('.copy'));
+  }
+  const style=make('style');
+  style.textContent='.socials{flex-wrap:wrap;align-items:center}.icon.hope-social-link{width:auto;height:auto;min-height:48px;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:24px;color:var(--text);font-size:14px;font-weight:600;white-space:nowrap}.hope-social-link svg{flex-shrink:0}.hope-footer-socials{margin:14px 0 20px}';
+  document.head.append(style);
+}
+improveSocialLinks();
