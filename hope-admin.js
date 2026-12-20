@@ -10,7 +10,7 @@ async function load(){
   const list=$('posts');list.replaceChildren();
   let managed=moments.filter(p=>!p.legacy);if(!managed.length)list.append(node('p','Шинэ нийтлэл байхгүй.','muted'));
   for(const p of managed){
-    const card=node('div',undefined,'entry');const pics=node('div',undefined,'photo-grid');for(const path of [p.image_path,...(p.additional_image_paths||[])]){const src=imageUrl(path);if(src){const img=node('img');img.src=src;img.alt=p.title;img.loading='lazy';pics.append(img)}}if(pics.children.length)card.append(pics);
+    const card=node('div',undefined,'entry');const pics=node('div',undefined,'photo-grid');const allPaths=[p.image_path,...(p.additional_image_paths||[])];for(const path of allPaths.slice(0,4)){const src=imageUrl(path);if(src){const img=node('img');img.src=src;img.alt=p.title;img.loading='lazy';pics.append(img)}}if(pics.children.length)card.append(pics);if(allPaths.length>4)card.append(node('span',allPaths.length+' зураг','muted'));
     card.append(node('span',p.published?'Нийтэлсэн':'Нуусан','pill'));
     const t=node('input');t.value=p.title;t.maxLength=100;t.setAttribute('aria-label','Гарчиг');
     const s=node('textarea');s.value=p.story;s.maxLength=8000;s.setAttribute('aria-label','Түүх');
@@ -41,18 +41,19 @@ $('login-form').addEventListener('submit',async e=>{e.preventDefault();const for
 }catch(e){signOut();say('login-status',e.message)}finally{$('password').value='';busy(form,false)}});
 $('logout').addEventListener('click',async()=>{try{if(token)await api('/auth/v1/logout',{token,method:'POST'})}catch(e){}finally{signOut()}});
 async function resize(file){if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('JPG, PNG эсвэл WEBP зураг сонгоно уу.');const bmp=await createImageBitmap(file);const scale=Math.min(1,1800/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(bmp.width*scale));c.height=Math.max(1,Math.round(bmp.height*scale));const ctx=c.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(bmp,0,0,c.width,c.height);bmp.close();const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));if(!blob||blob.size>3145728)throw Error('Зураг хэт том байна.');return blob}
+const MAX_PHOTOS=50;
 let photoUrls=[];
 function clearPreview(){for(const url of photoUrls)URL.revokeObjectURL(url);photoUrls=[];$('photo-preview').replaceChildren()}
 $('photo').addEventListener('change',()=>{
   clearPreview();const files=Array.from($('photo').files);
-  $('photo').setCustomValidity(files.length>4?'Дөрөв хүртэл зураг сонгоорой.':'');
-  if(files.length>4){say('photo-count','Дөрөв хүртэл зураг сонгоорой.');return}
-  files.forEach((file,i)=>{const img=node('img');const url=URL.createObjectURL(file);photoUrls.push(url);img.src=url;img.alt='Зураг '+(i+1);$('photo-preview').append(img)});
+  $('photo').setCustomValidity(files.length>MAX_PHOTOS?'50 хүртэл зураг сонгоорой.':'');
+  if(files.length>MAX_PHOTOS){say('photo-count','50 хүртэл зураг сонгоорой.');return}
+  files.forEach((file,i)=>{const img=node('img');const url=URL.createObjectURL(file);photoUrls.push(url);img.src=url;img.loading='lazy';img.decoding='async';img.alt='Зураг '+(i+1);$('photo-preview').append(img)});
   say('photo-count',files.length?files.length+' зураг сонгосон. Эхний зураг цомгийн нүүр болно.':'Эхний зураг цомгийн нүүр болно.');
 });
 $('post-form').addEventListener('submit',async e=>{
   e.preventDefault();const f=e.currentTarget;const files=Array.from($('photo').files);const title=$('title').value.trim(),story=$('story').value.trim();
-  if(!title||files.length<1||files.length>4){say('post-status','Гарчиг болон 1–4 зураг сонгоно уу.');return}
+  if(!title||files.length<1||files.length>MAX_PHOTOS){say('post-status','Гарчиг болон 1–50 зураг сонгоно уу.');return}
   busy(f,true);$('photo').disabled=true;const currentToken=token;const id=crypto.randomUUID();const paths=[];
   let writingPost=false,posted=false;
   try{
