@@ -101,7 +101,16 @@ function enhanceExperience(){
   }
   hero.after(homeCards);
   const about=make('section',undefined,'hope-view');about.id='about';const story=make('div',undefined,'container hope-story');
-  story.append(make('h2','Миний түүх'),make('p','Б.Төрмөнх. Охиндоо үлдээж буй зураг, дурсамж, захидлуудаа энд цуглуулж байна.'),make('p','Энэ бол HOPE — хайр шингэсэн мөчүүд, амьдралын ухаарал, сэтгэлд хүрэх үгсийн орон зай.'));
+  story.append(make('h2','Миний түүх'),
+    make('p','Намайг Б.Төрмөнх гэдэг. Би нэг бяцхан охины аав.'),
+    make('p','Амьдрал миний төсөөлж байснаас өөрөөр өрнөсөн. Зарим зүйл хүний хүсэл зоригоос үл хамааран өөрчлөгддөг юм билээ. Тэр цагаас хойш амьдралын үнэ цэнэ, хайр, цаг хугацааны талаар өөрөөр боддог болсон.'),
+    make('p','Би төгс аав биш. Алдаж, онож, ядарч, шантардаг ч охиныхоо төлөө, бас өөрийнхөө ирээдүйн төлөө өдөр бүр хичээж яваа энгийн нэгэн.'),
+    make('p','HOPE сайтыг бүтээсэн шалтгаан минь охиндоо дурсамж үлдээх. Бас надтай адил амьдралын хүнд үеийг туулж байгаа хэн нэгэнд бага ч гэсэн итгэл найдвар өгөх юм.'));
+  const ending=make('p','Амьдрал үргэлж амархан байх албагүй.');
+  ending.append(make('br'),make('span','Харин урагшлах шалтгаан бидэнд байж л байдаг.'));
+  ending.style.cssText='color:var(--gold2);font-size:clamp(28px,4vw,52px);line-height:1.25;text-wrap:balance';
+  const sign=make('div','— Б.Төрмөнх');sign.style.cssText='margin-top:24px;font:italic 20px Georgia,serif';
+  quote.replaceChildren(ending,sign);
   about.append(story,quote);main.append(about);
   const words=make('section',undefined,'hope-view');words.id='words';const wordContainer=make('div',undefined,'container'),wordHeading=make('div',undefined,'hope-page-heading');wordHeading.append(make('h2','Урам өгөх үгс'),make('p','Нэргүйгээр нийтэлсэн, бусдад урам өгөх үгс.'));const wordFeed=make('div',undefined,'hope-word-feed');wordFeed.id='word-feed';wordFeed.setAttribute('aria-live','polite');wordContainer.append(wordHeading,wordFeed);words.append(wordContainer);main.insertBefore(words,letter);
   const layout=letter.querySelector('.letters');const intro=layout.children[0];const formBox=layout.children[1];intro.classList.add('hope-letter-intro');intro.classList.remove('box');intro.classList.add('container');layout.before(intro);
