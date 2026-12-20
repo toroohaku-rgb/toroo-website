@@ -20,6 +20,7 @@ async function load(){
     card.append(t,s,controls);list.append(card);
   }
   await loadComments();
+  await loadWords().catch(e=>say('word-status','Үгсийг ачаалж чадсангүй.'));
 }
 async function loadComments(){
   const filter=$('filter').value;const rows=await api('/rest/v1/hope_comments?select=id,moment_id,name,body,status,created_at&order=created_at.desc&limit=200'+(filter==='all'?'':'&status='+eq(filter)),{token});
@@ -32,7 +33,7 @@ async function loadComments(){
     controls.append(action('Устгах',async()=>{if(!confirm('Энэ сэтгэгдлийг бүр мөсөн устгах уу?'))return;await api('/rest/v1/hope_comments?id='+eq(c.id),{token,method:'DELETE'});await loadComments()}));card.append(controls);list.append(card)
   }
 }
-function signOut(){token='';clearTimeout(timer);$('dashboard').hidden=true;$('logout').hidden=true;$('login-panel').hidden=false;$('posts').replaceChildren();$('comments').replaceChildren();moments=[]}
+function signOut(){token='';clearTimeout(timer);$('dashboard').hidden=true;$('logout').hidden=true;$('login-panel').hidden=false;$('posts').replaceChildren();$('comments').replaceChildren();$('word-list').replaceChildren();moments=[]}
 $('login-form').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget;busy(form,true);say('login-status','Нэвтэрч байна...');try{
   const result=await api('/auth/v1/token?grant_type=password',{method:'POST',body:{email:$('email').value.trim(),password:$('password').value}});
   $('password').value='';token=result.access_token;if(!token)throw Error('Нэвтэрч чадсангүй.');
@@ -74,3 +75,26 @@ $('post-form').addEventListener('submit',async e=>{
 });
 $('refresh').addEventListener('click',()=>load().catch(e=>say('comments-status',e.message)));
 $('filter').addEventListener('change',()=>loadComments().catch(e=>say('comments-status',e.message)));
+
+async function loadWords(){
+  const rows=await api('/rest/v1/hope_words?select=id,title,body,published,created_at&order=created_at.desc&limit=200',{token});
+  const list=$('word-list');list.replaceChildren();
+  if(!rows.length)list.append(node('p','Одоогоор нийтлэх үг байхгүй.','muted'));
+  for(const w of rows){
+    const card=node('div',undefined,'entry'),title=node('input'),body=node('textarea');
+    title.value=w.title;title.maxLength=120;title.setAttribute('aria-label','Гарчиг');
+    body.value=w.body;body.maxLength=3000;body.setAttribute('aria-label','Нийтлэх үг');
+    card.append(node('span',w.published?'Нийтэд харагдаж байна':'Ноорог / нуусан','pill'),title,body);
+    const buttons=node('div',undefined,'actions');
+    function wordAction(label,fn){const b=node('button',label,'secondary');b.type='button';b.addEventListener('click',async()=>{b.disabled=true;try{await fn();await loadWords()}catch(e){say('word-status','Үйлдэл амжилтгүй: '+e.message)}finally{b.disabled=false}});return b}
+    const values=()=>{const t=title.value.trim(),v=body.value.trim();if(!t||!v)throw Error('Гарчиг, үгээ бичнэ үү.');return {title:t,body:v}};
+    buttons.append(wordAction('Хадгалах',async()=>{if(w.published&&!confirm('Өөрчилсөн үг нийтэд шууд харагдана. Хувийн мэдээлэл агуулаагүй юу?'))return;await api('/rest/v1/hope_words?id='+eq(w.id),{method:'PATCH',token,body:values()});say('word-status','Хадгаллаа.')}));
+    buttons.append(wordAction(w.published?'Нуух':'Нийтлэх',async()=>{if(!w.published&&!confirm('Энэ үгийг нийтэд харуулна. Нэр, и-мэйл, таньж болох хувийн мэдээлэл болон захианы эх бичвэр оруулаагүй гэдгээ шалгасан уу?'))return;await api('/rest/v1/hope_words?id='+eq(w.id),{method:'PATCH',token,body:w.published?{published:false}:{...values(),published:true}});say('word-status',w.published?'Нуусан.':'Нийтлэгдлээ.')}));
+    card.append(buttons);list.append(card);
+  }
+}
+$('word-form').addEventListener('submit',async e=>{
+  e.preventDefault();const form=e.currentTarget;const title=$('word-title').value.trim(),body=$('word-body').value.trim();
+  if(!title||!body){say('word-status','Гарчиг, үгээ бичнэ үү.');return}
+  busy(form,true);try{await api('/rest/v1/hope_words',{method:'POST',token,body:{title,body,published:false}});form.reset();say('word-status','Ноорог хадгаллаа. Хянаад нийтлээрэй.');await loadWords()}catch(err){say('word-status','Хадгалж чадсангүй: '+err.message)}finally{busy(form,false)}
+});
